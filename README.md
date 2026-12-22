@@ -1,8 +1,18 @@
 # Titanic Survival Prediction
 
+**Live demo:** <https://ataturhan21.github.io/Titanic-Survival-Prediction/> (a recorded run with its output)
+
 An exploratory machine-learning notebook for Kaggle's Titanic competition, covering feature engineering, model comparison, optional hyperparameter tuning, stacking, and prediction explanations.
 
-**[Open the notebook](titanic.ipynb)** · **[Kaggle version](https://www.kaggle.com/code/ataturhan/titanic-predicting-survivors)** · **[Dependencies](requirements.txt)**
+**[Open the notebook](titanic.ipynb)** · **[What is proven](docs/what-is-proven.md)** · **[Kaggle version](https://www.kaggle.com/code/ataturhan/titanic-predicting-survivors)** · **[Dependencies](requirements.txt)**
+
+## Start with 1 command
+
+```bash
+./start.sh
+```
+
+It needs [uv](https://docs.astral.sh/uv/getting-started/installation/) and an internet connection. It runs the notebook's own preprocessing, logistic regression and random forest cells on the public list of 1,309 passengers from [OpenML](https://www.openml.org/d/40945), and prints their validation accuracy. With Kaggle's `train.csv` in `data/`, it uses that file instead. On Windows, run it in Git Bash or WSL.
 
 ## What's implemented
 
@@ -12,18 +22,17 @@ An exploratory machine-learning notebook for Kaggle's Titanic competition, cover
 - Model explanations using coefficients, feature importance, permutation importance, and SHAP.
 - A `submission.csv` containing `PassengerId` and `Survived`.
 
-## Saved results
+## Measured results
 
-The committed outputs come from an earlier version of the notebook that still used the target-derived `FamilySurvival` feature, which has since been removed (see below). Read these numbers as a historical record that is likely optimistic, not as scores of the current code.
+`./start.sh` on the current code, 262 validation passengers of the 1,309-passenger list, 1 split with `random_state=42`:
 
-| Model | Saved validation accuracy (179 rows) |
+| Model | Validation accuracy |
 | --- | --- |
-| Logistic regression | 0.8045 |
-| Random forest | 0.8268 |
-| Multilayer perceptron | 0.7933 |
-| XGBoost | 0.8212 |
+| Always guess the larger class | 0.6183 |
+| Random forest | 0.7672 |
+| Logistic regression | 0.8626 |
 
-The cross-validation, tuning, stacking and submission cells have no saved output.
+This is not a Kaggle score. The outputs saved inside the notebook come from an older version of the code, so they do not describe the current one. [What is proven](docs/what-is-proven.md) lists every claim and what still has no proof.
 
 ## Run on Kaggle
 
@@ -71,9 +80,7 @@ The target-derived `FamilySurvival` feature has been removed because it used sur
 
 The raw data is split before preprocessing. Group medians and fare-bin boundaries are learned from the training rows and reused for validation and test rows; target-independent category mappings stay consistent across all splits. Missing/unknown categories, extreme ages, and constant fare distributions have explicit handling.
 
-Optional grid search and stacking still receive preprocessed training features. Their inner cross-validation should place learned preprocessing inside each fold before its scores are used as independent evidence. The separate held-out validation rows do not determine preprocessing statistics. Saved outputs are records of an earlier experiment, not verified scores for the current code.
-
-Saved notebook metadata records Python 3.10.13. Dependencies are unpinned; record the actual environment and rerun the workflow before reporting results.
+Optional grid search and stacking still receive preprocessed training features. Their inner cross-validation should place learned preprocessing inside each fold before its scores are used as independent evidence. The separate held-out validation rows do not determine preprocessing statistics. Saved notebook metadata records Python 3.10.13. Dependencies are unpinned; record the actual environment and rerun the workflow before reporting results.
 
 ## Focused regression checks
 
